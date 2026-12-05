@@ -1,0 +1,1 @@
+{"user":{"id":42,"email":"demo@example.test","phone":"DEMO-PHONE"},"sessions":[{"token":"DEMO-TOKEN-NOT-REAL"}],"notes":"Free text is not automatically redacted."}

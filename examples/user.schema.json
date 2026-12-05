@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "id": { "type": "integer" },
+    "name": { "type": "string", "minLength": 1 },
+    "role": { "enum": ["reader", "editor"] }
+  },
+  "required": ["id", "name", "role"],
+  "additionalProperties": false
+}

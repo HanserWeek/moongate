@@ -10741,7 +10741,7 @@ function _M0FP310HanserWeek8moongate6engine7execute(request_text) {
   let _try_err;
   _L: {
     _L$2: {
-      const _bind = _M0FPC14json13parse_2einner(new _M0TPC16string10StringView(request_text, 0, request_text.length), 96, true, false);
+      const _bind = _M0FPC14json13parse_2einner(new _M0TPC16string10StringView(request_text, 0, request_text.length), 128, true, false);
       if (_bind.$tag === 1) {
         const _ok = _bind;
         request = _ok._0;

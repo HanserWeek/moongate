@@ -1,0 +1,43 @@
+name: Verify MoonGate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the checked-in engine and CLI
+        run: npm test
+      - name: Install official MoonBit stable toolchain
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o /tmp/install-moon.sh
+          bash /tmp/install-moon.sh
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Record compiler versions
+        run: moon version --all
+      - name: Check formatting and public API
+        run: |
+          moon fmt --check
+          moon check --target js --deny-warn
+      - name: Test both backends
+        run: |
+          moon test --target js
+          moon test --target wasm-gc
+      - name: Rebuild from MoonBit and test again
+        run: |
+          npm run build
+          npm test
+      - name: Produce benchmark artifact
+        run: npm run benchmark > benchmark.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moongate-benchmark
+          path: benchmark.txt

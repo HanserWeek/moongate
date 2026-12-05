@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "HanserWeek/moongate/engine"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn compare(@json.Json, @json.Json, response? : Bool) -> Array[Change]
+
+pub fn default_sensitive_keys() -> Array[String]
+
+pub fn execute(String) -> String
+
+pub fn infer(Array[@json.Json]) -> @json.Json
+
+pub fn redact(@json.Json, Array[String]) -> Redaction
+
+pub fn schema_issues(@json.Json) -> Array[Issue]
+
+pub fn validate(@json.Json, @json.Json) -> Array[Issue]
+
+pub fn witnesses(@json.Json, @json.Json, response? : Bool) -> Array[Witness]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @json.ToJson)
+pub(all) struct Change {
+  path : String
+  severity : String
+  code : String
+  message : String
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Issue {
+  path : String
+  schema_path : String
+  code : String
+  message : String
+}
+
+#derive(@json.ToJson)
+pub(all) struct Redaction {
+  value : @json.Json
+  paths : Array[String]
+}
+
+#derive(@json.ToJson)
+pub(all) struct Witness {
+  value : @json.Json
+  rejected_by : Array[Issue]
+}
+
+// Type aliases
+
+// Traits

@@ -24,11 +24,7 @@ pub fn execute(request_text : String) -> String {
   if request_text.length() > 1048576 {
     return error_result("input_limit", "Request exceeds 1 Mi UTF-16 code units").stringify()
   }
-  let request = @json.parse(
-    request_text,
-    max_nesting_depth=96,
-    reject_duplicate_keys=true,
-  ) catch {
+  let request = @json.parse(request_text, reject_duplicate_keys=true) catch {
     err => return error_result("invalid_json", err.to_string()).stringify()
   }
   dispatch(request).stringify()

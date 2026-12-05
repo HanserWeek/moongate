@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id);
 const pretty = value => JSON.stringify(value,null,2);
 let op = 'validate', worker, ready = false, pending, lastResult, lastOp, sequence = 0, importTarget;
 const drafts = {};
+function setBusy(value){for(const node of document.querySelectorAll('textarea,select,#keys,#reset,[data-op],[data-format],[data-import],#use-schema'))node.disabled=value;}
 function toast(message) { $('toast').textContent=message; $('toast').hidden=false; clearTimeout(toast.timer); toast.timer=setTimeout(()=>$('toast').hidden=true,4000); }
 function createWorker() {
   ready=false; $('run').disabled=true;
@@ -11,13 +12,13 @@ function createWorker() {
     if(data.ready){ready=true;$('engine-state').textContent='● MoonBit 引擎就绪';$('run').disabled=!!pending;return;}
     if(!pending || data.id!==pending.id)return;
     const completedOp=pending.op;
-    clearTimeout(pending.timeout);pending=null;
+    clearTimeout(pending.timeout);pending=null;setBusy(false);
     $('run').disabled=false;$('run').textContent=operations[op].run+' ↵';
     document.querySelector('.results').setAttribute('aria-busy','false');
     lastResult=data.result;lastOp=completedOp;render(data.result,data.ms,completedOp);
   };
   worker.onerror=()=>{
-    if(pending)clearTimeout(pending.timeout);pending=null;ready=false;
+    if(pending)clearTimeout(pending.timeout);pending=null;ready=false;setBusy(false);
     $('engine-state').textContent='引擎加载失败 · 请刷新页面';
     $('run').disabled=true;toast('无法加载 MoonBit 引擎，请确认使用 HTTP 服务打开。');
   };
@@ -61,10 +62,10 @@ function requestText(){
 function run(){
   if(!ready || pending)return;
   let request;try{request=requestText();if(request.length>1048576)throw new Error('请求过大，请使用小于 1 Mi 字符的样本。');}catch(error){toast(error.message);return;}
-  $('run').disabled=true;$('run').textContent='处理中…';document.querySelector('.results').setAttribute('aria-busy','true');
+  clearReport();setBusy(true);$('run').disabled=true;$('run').textContent='处理中…';document.querySelector('.results').setAttribute('aria-busy','true');
   const id=++sequence;
   pending={id,op,timeout:setTimeout(()=>{
-    worker.terminate();pending=null;document.querySelector('.results').setAttribute('aria-busy','false');
+    worker.terminate();pending=null;setBusy(false);document.querySelector('.results').setAttribute('aria-busy','false');
     render({ok:false,error:{code:'timeout',message:'计算超过 5 秒，已取消。请减少输入规模。'}},5000,op);createWorker();$('run').textContent=operations[op].run+' ↵';
   },5000)};
   worker.postMessage({id,request});

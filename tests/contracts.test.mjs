@@ -20,7 +20,7 @@ const cases = [
   [{enum:[null,1,'a']},null,true],[{enum:[1]},1.0,true],[{enum:[1]},'1',false],
   [{const:{a:1,b:[2]}},{b:[2],a:1},true],
   [{anyOf:[{type:'string'},{minimum:1,type:'number'}]},0,false],
-  [{type:'object',properties:{'__proto__':{type:'string'}}},{},true],
+  [{type:'object',properties:JSON.parse('{"__proto__":{"type":"string"}}'),additionalProperties:false},JSON.parse('{"__proto__":1}'),false],
 ];
 for(const [i,[schema,value,expected]] of cases.entries())test(`contract corpus ${i+1}`,()=>{
   const result=validate(schema,value);assert.equal(result.ok,true);assert.equal(result.valid,expected,JSON.stringify({schema,value,result}));

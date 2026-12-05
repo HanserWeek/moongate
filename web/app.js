@@ -93,7 +93,7 @@ function render(result,ms,completedOp){
   if(completedOp==='compare'&&result.ok){
     const evidence=element('section',undefined,'evidence');
     evidence.append(element('h3',result.witnesses.length?`已验证反例 · ${result.witnesses.length} 份`:'本次未生成反例'));
-    evidence.append(element('p',result.witnesses.length?'以下合成数据已通过来源契约、未通过目标契约。反例不含你的实际业务数据。':'反例搜索有深度和规模上限。没有找到反例不代表兼容，请结合静态分析结论。'));
+    evidence.append(element('p',result.witnesses.length?'以下合成值已通过来源契约、未通过目标契约。契约中的 const/enum 值可能被保留，请复查后分享。':'反例搜索有深度和规模上限。没有找到反例不代表兼容，请结合静态分析结论。'));
     for(const witness of result.witnesses){const box=element('details');box.append(element('summary',`反例 → ${witness.rejected_by.map(i=>i.path||'(根节点)').join(', ')}`),element('pre',pretty(witness.value)));evidence.append(box);}
     $('findings').append(evidence);
   }

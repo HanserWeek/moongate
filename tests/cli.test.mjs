@@ -11,6 +11,7 @@ test('CLI returns 0 for valid fixture and 1 for rejected fixture',()=>{
 });
 test('CLI returns verified breaking-change witnesses and response mode',()=>{
   const result=cli(['compare','examples/user.schema.json','examples/user.next.schema.json']);assert.equal(result.status,1);assert.ok(result.report.witnesses.length);
+  const response=cli(['compare','examples/user.schema.json','examples/user.next.schema.json','--mode','response']);assert.equal(response.status,1);assert.equal(response.report.mode,'response');assert.ok(response.report.witnesses.some(w=>w.rejected_by.some(i=>i.code==='additionalProperties'&&i.path==='/region')));
 });
 test('CLI infers JSONL, redacts stdin, and preserves duplicate keys',()=>{
   assert.equal(cli(['infer','examples/observations.jsonl','--jsonl']).report.sample_count,3);

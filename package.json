@@ -1,0 +1,17 @@
+{
+  "name": "@hanserweek/moongate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local JSON contract toolkit with a MoonBit engine",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "bin": {"moongate": "bin/moongate.mjs"},
+  "exports": "./sdk/index.mjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node scripts/serve.mjs",
+    "benchmark": "node scripts/benchmark.mjs"
+  }
+}

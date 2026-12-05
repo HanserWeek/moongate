@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="MoonGate 月门：MoonBit 驱动的本地 JSON 数据契约工作台，推导、验证、比较与脱敏。">
+  <title>MoonGate 月门 · 让接口变化有据可查</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./" aria-label="MoonGate 首页"><span class="brand-icon">◒</span><strong>MoonGate<span> / 月门</span></strong></a><nav><span class="local"><i></i> 数据只在本地处理</span><a href="https://github.com/HanserWeek/moongate" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow">MOONBIT CONTRACT WORKBENCH <span>v0.1</span></div><h1>让每次接口改动，<br>都有<span>证据。</span></h1><p>从真实样本建立契约，在上线前定位不兼容的字段。<br>API 联调、AI 结构化输出、测试数据分享，一个工作台。</p></div>
+      <div class="flow" aria-label="工作流程"><div class="flow-line"><span>01</span><b>观察数据</b><code>{ "id": 42 }</code></div><div class="flow-line"><span>02</span><b>建立契约</b><code>type: integer</code></div><div class="flow-line active"><span>03</span><b>守住边界</b><code>✓ contract checked</code></div><div class="flow-caption">一套 MoonBit 引擎 · 浏览器 / CLI / SDK</div></div>
+    </section>
+    <section class="workspace" aria-label="契约工作台">
+      <div class="workspace-top"><div class="work-label"><span class="dot"></span> WORKSPACE <span class="muted">/ 本地会话</span></div><span id="engine-state" class="engine-state">引擎加载中…</span></div>
+      <div class="tabs" role="tablist" aria-label="选择操作"><button role="tab" id="tab-validate" aria-selected="true" data-op="validate"><span>01</span> 校验数据</button><button role="tab" id="tab-infer" aria-selected="false" data-op="infer"><span>02</span> 推导契约</button><button role="tab" id="tab-compare" aria-selected="false" data-op="compare"><span>03</span> 比较变更</button><button role="tab" id="tab-redact" aria-selected="false" data-op="redact"><span>04</span> 样本脱敏</button></div>
+      <div class="operation-heading"><div><h2 id="operation-title">给数据一次上线前的检查</h2><p id="operation-hint">检查类型、必填项与约束，精确定位每个不符合契约的字段。</p></div><label class="scenario-label">演示场景<select id="scenario" aria-label="选择演示场景"></select></label></div>
+      <div id="options" class="options" hidden><label id="mode-label" hidden>检查方向<select id="mode"><option value="input">请求输入：旧数据 → 新契约</option><option value="response">响应输出：新数据 → 旧契约</option></select></label><label id="keys-label" hidden>需隐藏的字段名<input id="keys" value="password,secret,token,access_token,authorization,api_key,email,phone" spellcheck="false"></label><p id="option-note"></p></div>
+      <div class="editors"><section class="editor-panel" id="left-panel"><div class="editor-toolbar"><label for="left" id="left-label">契约 / schema.json</label><div><button data-import="left" title="导入 JSON 文件">导入</button><button data-format="left">格式化</button></div></div><textarea id="left" aria-labelledby="left-label" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><div class="editor-foot"><span id="left-meta">JSON</span><span>UTF-8</span></div></section><section class="editor-panel" id="right-panel"><div class="editor-toolbar"><label for="right" id="right-label">待检查数据 / payload.json</label><div><button data-import="right" title="导入 JSON 文件">导入</button><button data-format="right">格式化</button></div></div><textarea id="right" aria-labelledby="right-label" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><div class="editor-foot"><span id="right-meta">JSON</span><span>UTF-8</span></div></section></div>
+      <div class="actionbar"><span id="privacy-note">无账号 · 无 API Key · 无数据上传</span><div><button id="reset" class="button secondary">重置场景</button><button id="run" class="button primary" disabled>运行检查 <span>↵</span></button></div></div>
+      <section class="results" aria-label="运行结果" aria-live="polite" aria-busy="false"><div class="result-header"><h2>检查报告 <span id="timing">READY</span></h2><div><button id="use-schema" hidden>用作校验契约 ↗</button><button id="view-report" disabled>查看 JSON</button><button id="download" disabled>导出报告 ↓</button></div></div><div id="result-summary" class="empty-result"><span>◎</span><div><h3>把变化变成可追溯的结果</h3><p>选择一个演示场景，或粘贴你的 JSON，点击「运行检查」。</p></div></div><div id="findings"></div><pre id="report" hidden></pre></section>
+    </section>
+    <section class="notes"><article><span>01 / 可解释</span><h3>问题落到具体字段</h3><p>使用 JSON Pointer 定位数据与契约。兼容性报告区分潜在破坏和人工复核。</p></article><article><span>02 / 可复现</span><h3>演示和工程共用引擎</h3><p>算法用 MoonBit 实现并编译为 JavaScript。CLI 和网页使用同一份构建产物。</p></article><article><span>03 / 有边界</span><h3>明确说明支持范围</h3><p>支持结构化 JSON Schema 子集。未知关键字直接报错；脱敏按字段名匹配。</p></article></section>
+    <footer><span>◒ MoonGate <span class="muted">Built with MoonBit · MIT License</span></span><a href="https://github.com/HanserWeek/moongate/blob/main/docs/contract-subset.md" target="_blank" rel="noopener">支持范围与技术说明 ↗</a></footer>
+  </main>
+  <input type="file" id="file-input" accept=".json,.jsonl,application/json" hidden>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

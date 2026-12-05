@@ -116,7 +116,13 @@ fn dispatch(request : Json) -> Json {
         next,
         response=mode == Json::string("response"),
       )
-      let broken = changes.any(fn(c) { c.severity == "breaking" })
+      let evidence = witnesses(
+        old,
+        next,
+        response=mode == Json::string("response"),
+      )
+      let broken = !evidence.is_empty() ||
+        changes.any(fn(c) { c.severity == "breaking" })
       let review = changes.any(fn(c) { c.severity == "review" })
       let verdict = if broken {
         "breaking"
@@ -137,6 +143,7 @@ fn dispatch(request : Json) -> Json {
           Json::boolean(true)
         },
         "changes": @json.to_json(changes),
+        "witnesses": @json.to_json(evidence),
         "limit_reached": Json::boolean(changes.length() >= 200),
       })
     }

@@ -89,6 +89,13 @@ function render(result,ms,completedOp){
   $('findings').replaceChildren();
   for(const issue of issues){const row=element('div',undefined,'finding');const text=element('div');text.append(element('code',issue.path||'(根节点)'),element('p',issue.message));if(issue.schema_path!==undefined)text.append(element('small','schema '+(issue.schema_path||'(root)')));row.append(element('span',issue.severity==='review'?'REVIEW':issue.code,issue.severity==='review'?'tag review':'tag'),text);$('findings').append(row);}
   if(completedOp==='redact'&&result.ok){for(const path of result.paths){const row=element('div',undefined,'finding');row.append(element('span','REDACTED','tag path'),element('code',path));$('findings').append(row);}}
+  if(completedOp==='compare'&&result.ok){
+    const evidence=element('section',undefined,'evidence');
+    evidence.append(element('h3',result.witnesses.length?`已验证反例 · ${result.witnesses.length} 份`:'本次未生成反例'));
+    evidence.append(element('p',result.witnesses.length?'以下合成数据已通过来源契约、未通过目标契约。反例不含你的实际业务数据。':'反例搜索有深度和规模上限。没有找到反例不代表兼容，请结合静态分析结论。'));
+    for(const witness of result.witnesses){const box=element('details');box.append(element('summary',`反例 → ${witness.rejected_by.map(i=>i.path||'(根节点)').join(', ')}`),element('pre',pretty(witness.value)));evidence.append(box);}
+    $('findings').append(evidence);
+  }
   if(result.limit_reached)$('findings').append(element('p','已达到 200 条报告上限，请修复后继续检查。','muted'));
   $('report').textContent=pretty(result.ok&&completedOp==='infer'?result.schema:result.ok&&completedOp==='redact'?result.value:result);
   $('report').hidden=!(result.ok&&(completedOp==='infer'||completedOp==='redact'));
